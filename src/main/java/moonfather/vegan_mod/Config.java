@@ -1,5 +1,6 @@
 package moonfather.vegan_mod;
 
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -109,7 +110,7 @@ public class Config {
     {
         return _feather_litter_enabled.get();
     }
-    public static boolean kiln_enabled() { return _kiln_enabled.get(); }
+    public static boolean kiln_enabled() { return _kiln_enabled.get() || FabricLoader.getInstance().isModLoaded("ego") || FabricLoader.getInstance().isModLoaded("early_game_overhaul"); }
     public static boolean kiln_gives_tar_paint() { return _kiln_gives_tar.get(); }
     public static double kiln_time_multiplier()
     {
