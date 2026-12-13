@@ -135,10 +135,9 @@ dependencies {
     //compileOnly "curse.maven:emi-580555:6420931"
 
     compileOnly "curse.maven:jade-324717:8326300"
-    runtimeOnly "curse.maven:jade-324717:8326300"
+    //runtimeOnly "curse.maven:jade-324717:8326300"
 
-    // top is on 1.21.1
-    //compileOnly "curse.maven:the-one-probe-245211:6106998"
+    compileOnly "curse.maven:the-one-probe-245211:8797594"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
