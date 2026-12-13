@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.HashMap;
@@ -106,7 +107,7 @@ public class Config {
     {
         return _feather_litter_enabled.get();
     }
-    public static boolean kiln_enabled() { return _kiln_enabled.get(); }
+    public static boolean kiln_enabled() { return _kiln_enabled.get() || ModList.get().isLoaded("ego") || ModList.get().isLoaded("early_game_overhaul"); }
     public static boolean kiln_gives_tar_paint() { return _kiln_gives_tar.get(); }
     public static double kiln_time_multiplier() { return _kiln_time_multiplier.get(); }
     public static double kiln_xp_multiplier() { return _kiln_xp_multiplier.get(); }
