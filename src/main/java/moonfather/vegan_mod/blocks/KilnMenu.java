@@ -108,7 +108,8 @@ public class KilnMenu extends AbstractContainerMenu
         else if (fromIndex >= SLOT_INV_START && fromIndex <= SLOT_INV_END)
         {
             // 3 inv rows: first kiln, then hotbar if exists
-            if (! this.moveStack(clickedStack, SLOT_INPUT1, SLOT_INPUT1, false)
+            if (! this.moveStack(clickedStack, SLOT_BYPRODUCT, SLOT_BYPRODUCT, false)
+                    && ! this.moveStack(clickedStack, SLOT_INPUT1, SLOT_INPUT1, false)
                     && ! this.moveStack(clickedStack, SLOT_FUEL, SLOT_FUEL, false)
                     && ! this.moveStack(clickedStack, SLOT_HOTBAR_START, SLOT_HOTBAR_END, true))
             {
@@ -118,7 +119,8 @@ public class KilnMenu extends AbstractContainerMenu
         else if (fromIndex >= SLOT_HOTBAR_START && fromIndex <= SLOT_HOTBAR_END)
         {
             // hotbar: first kiln, then inv
-            if (! this.moveStack(clickedStack, SLOT_INPUT1, SLOT_INPUT1, false)
+            if (! this.moveStack(clickedStack, SLOT_BYPRODUCT, SLOT_BYPRODUCT, false)
+                    && ! this.moveStack(clickedStack, SLOT_INPUT1, SLOT_INPUT1, false)
                     && ! this.moveStack(clickedStack, SLOT_FUEL, SLOT_FUEL, false)
                     && ! this.moveStack(clickedStack, SLOT_INV_START, SLOT_INV_END, false))
             {
