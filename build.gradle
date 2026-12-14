@@ -84,6 +84,7 @@ dependencies {
     compileOnly "curse.maven:rrv-1422317:8823542"  // rrv 26.2
 
     compileOnly "curse.maven:jade-324717:8650785"
+    compileOnly "curse.maven:the-one-probe-245211:10078692"
 }
 
 processResources {
