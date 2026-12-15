@@ -1,6 +1,8 @@
 package moonfather.vegan_mod;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import moonfather.vegan_mod.blocks.*;
 import moonfather.vegan_mod.changes.RecipeManagerMain;
 import moonfather.vegan_mod.changes.ReloadCommandReimplementation;
@@ -32,7 +34,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -48,7 +49,6 @@ public class VeganMod implements ModInitializer
 		Other.initialize();
         Blocks.initialize();
 		// create crushing  --- 1.20.1
-        // rrv on 26.1
         // create on 26.1
 		///////////////////////
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(MOD_ID, "armor_cutting"), ArmorUncraftingRecipe.getSerializerForRegistration());
@@ -67,7 +67,7 @@ public class VeganMod implements ModInitializer
 		//////////////////
 		UseEntityCallback.EVENT.register(SheddingHandler::onRightClickEntity);
         /////////////////////
-        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, Config.SPEC, "i_dont_want_to_kill_them_._serverconfig.toml");
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.LOCAL, Config.SPEC, "i_dont_want_to_kill_them_._serverconfig.toml");
         //////////////////////
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(DryingRecipeManager::initialize);
 
@@ -180,6 +180,7 @@ public class VeganMod implements ModInitializer
         public static final Block DRYING_RACK_BLOCK = new DryingRackBlock("drying_rack");
         public static final Item DRYING_RACK_BLOCK_ITEM = new IdentifiableBlockItem(DRYING_RACK_BLOCK, "drying_rack", p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS));
         public static final BlockEntityType<DryingRackBlockEntity> DRYING_RACK_BLOCK_ENTITY = FabricBlockEntityTypeBuilder.<DryingRackBlockEntity>create(DryingRackBlockEntity::new, DRYING_RACK_BLOCK).build();
+        public static final Identifier DRYING_RACK_BE_KEY = Identifier.fromNamespaceAndPath(MOD_ID, "drying_rack_be");
 
         public static final Block LITTER_OF_FEATHERS = new LitterBlock(net.minecraft.world.item.Items.FEATHER, true, "litter_of_feathers");
 
@@ -202,10 +203,9 @@ public class VeganMod implements ModInitializer
             CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(Blocks::addToCreativeTabs);
 
             Identifier id1 = Identifier.fromNamespaceAndPath(MOD_ID, "drying_rack");
-            Identifier id2 = Identifier.fromNamespaceAndPath(MOD_ID, "drying_rack_be");
             Registry.register(BuiltInRegistries.BLOCK, id1, DRYING_RACK_BLOCK);
             Registry.register(BuiltInRegistries.ITEM, id1, DRYING_RACK_BLOCK_ITEM);
-            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id2, DRYING_RACK_BLOCK_ENTITY);
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, DRYING_RACK_BE_KEY, DRYING_RACK_BLOCK_ENTITY);
 
             Identifier id3 = Identifier.fromNamespaceAndPath(MOD_ID, "litter_of_feathers");
             Registry.register(BuiltInRegistries.BLOCK, id3, LITTER_OF_FEATHERS);
@@ -215,11 +215,10 @@ public class VeganMod implements ModInitializer
 
             Identifier id4 = Identifier.fromNamespaceAndPath(MOD_ID, "kiln");
             Identifier id5 = Identifier.fromNamespaceAndPath(MOD_ID, "kiln_be");
-            Identifier id6 = Identifier.fromNamespaceAndPath(MOD_ID, "kiln_menu");
             Registry.register(BuiltInRegistries.BLOCK, id4, KILN_BLOCK);
             Registry.register(BuiltInRegistries.ITEM, id4, KILN_ITEM);
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id5, KILN_BLOCK_ENTITY);
-            Registry.register(BuiltInRegistries.MENU, id6, KILN_MENU_TYPE);
+            Registry.register(BuiltInRegistries.MENU, KilnMenu.REGISTRY_ID, KILN_MENU_TYPE);
         }
 
         private Blocks() {}

@@ -3,8 +3,9 @@ package moonfather.vegan_mod.blocks;
 import moonfather.vegan_mod.VeganMod;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -14,38 +15,47 @@ import net.minecraft.world.entity.player.Inventory;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 public class KilnScreen extends AbstractContainerScreen<KilnMenu>
 {
     public KilnScreen(KilnMenu menu, Inventory playerInventory, Component title) { super(menu, playerInventory, title); }
 
-
-
-
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a)
+    public static class Constructor implements MenuScreens.ScreenConstructor<KilnMenu, KilnScreen>
     {
-        super.extractBackground(graphics, mouseX, mouseY, a); // renders gray shading in the back, then calls renderBg
+        @Override
+        public KilnScreen create(KilnMenu menu, Inventory inventory, Component title)
+        {
+            return new KilnScreen(menu, inventory, title);
+        }
+    }
+
+    ///////////////////////////////////////////////////////////////////
+
+
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor graphics)
+    {
+        super.extractBackground(graphics); // renders gray shading in the back, then calls renderBg
         int x = (this.width - this.imageWidth) / 2;
         int y = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_LOCATION, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BG_LOCATION, x, y, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
         if (this.getMenu().getProgressPosition() > 0)
         {
             int yLine = 14 - (Mth.ceil(13f /*fire is 14x14*/ * this.menu.getProgressPosition() / this.menu.getProgressTarget()) + 1);
             yLine = 14; // just give me the whole fire;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_PROGRESS_SPRITE, 14, 14, 0, 14 - yLine, x + 56, y + 36 + 14 - yLine, 14, yLine);
+            graphics.blitSprite(GuiPipeline.TEXTURED, LIT_PROGRESS_SPRITE, 14, 14, 0, 14 - yLine, x + 56, y + 36 + 14 - yLine, 14, yLine);
             /// ////////////
             int xSize = Mth.ceil(24.0F * this.menu.getProgressPosition() / this.menu.getProgressTarget()); // arrow is 24
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BURN_PROGRESS_SPRITE, 24, 16, 0, 0, x + 79, y + 34, xSize, 16);
+            graphics.blitSprite(GuiPipeline.TEXTURED, BURN_PROGRESS_SPRITE, 24, 16, 0, 0, x + 79, y + 34, xSize, 16);
         }
     }
 
-
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY)
+    public void extractRenderState(GuiGraphicsExtractor graphics)
     {
-        super.extractTooltip(graphics, mouseX, mouseY);
-        if (this.menu.getCarried().isEmpty() && this.hoveredSlot != null && ! this.hoveredSlot.hasItem() && this.hoveredSlot.index == KilnMenu.SLOT_BYPRODUCT)
+        super.extractRenderState(graphics);
+        if (this.menu.getCarried().isEmpty() && this.getHoveredSlot() != null && ! this.getHoveredSlot().slot().hasItem() && this.getHoveredSlot().slot().index == KilnMenu.SLOT_BYPRODUCT)
         {
             if (this.minecraft.gui.screen() != null)
             {
@@ -74,7 +84,7 @@ public class KilnScreen extends AbstractContainerScreen<KilnMenu>
                         initTooltip(tooltipByproduct2, "2");
                     }
                 }
-                graphics.setComponentTooltipForNextFrame(this.font, list, mouseX, mouseY);
+                graphics.setComponentTooltipForNextFrame(this.font, list, graphics.mouseX(), graphics.mouseY());
             }
         }
     }

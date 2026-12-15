@@ -12,8 +12,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -70,8 +73,8 @@ public class KilnPlacerItem extends Item
         }
         // let's do this:
         context.getLevel().setBlock(target.above(), toPlace.setValue(KilnBlock.HALF, Half.TOP), 11);
-        SoundType soundtype = toPlace.getSoundType();
-        context.getLevel().playSound(null, target, soundtype.getPlaceSound(), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+        BlockSoundSet blockSoundSet = toPlace.getSounds(context.getLevel());
+        context.getLevel().playSound(null, target, blockSoundSet.placeSound().get(), SoundSource.BLOCKS, (blockSoundSet.volume() + 1.0F) / 2.0F, blockSoundSet.pitch() * 0.8F);
         if (context.getPlayer() != null)
         {
             context.getLevel().gameEvent(GameEvent.BLOCK_PLACE, target, GameEvent.Context.of(context.getPlayer(), toPlace));

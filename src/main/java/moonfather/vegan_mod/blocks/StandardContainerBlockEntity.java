@@ -2,6 +2,7 @@ package moonfather.vegan_mod.blocks;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -103,12 +104,13 @@ public abstract class StandardContainerBlockEntity extends BlockEntity
 //        this.loadWithComponents(tag, lookupProvider); // update client
 //    }
 
+
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider)
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider)
     {
         try (ProblemReporter.ScopedCollector pr = new ProblemReporter.ScopedCollector(LOGGER))
         {
-            TagValueOutput output = TagValueOutput.createWithContext(pr.forChild(this.problemPath()), lookupProvider);
+            TagValueOutput output = TagValueOutput.createWithContext(pr.forChild(this.problemPath()), provider);
             this.saveInternal(output);
             return output.buildResult();   //send to client
         }

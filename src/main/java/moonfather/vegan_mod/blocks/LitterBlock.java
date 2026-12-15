@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -49,7 +49,7 @@ public class LitterBlock extends Block
 
     public LitterBlock(Item madeOutOf, boolean flammable, String id)
     {
-        super(Properties.of().strength(0.2f, 0.0f).sound(SoundType.AZALEA_LEAVES).pushReaction(PushReaction.POPPED).ignitedByLava().noCollision().noOcclusion().replaceable().randomTicks()
+        super(Properties.of().strength(0.2f, 0.0f).sound(BlockSoundSets.AZALEA_LEAVES).pushReaction(PushReaction.POPPED).ignitedByLava().noCollision().noOcclusion().replaceable().randomTicks()
                 .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(VeganMod.MOD_ID, id)))
         );
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(AMOUNT, Integer.valueOf(1)));

@@ -2,6 +2,7 @@ package moonfather.vegan_mod.integration;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import moonfather.vegan_mod.Config;
@@ -39,23 +40,41 @@ public class RrvRecipeCharcoal implements ReliableClientRecipe
 
     @Override
     public ReliableClientRecipeType getType() { return CharcoalClientRecipeType.INSTANCE; }
+
     @Override
     public Identifier getId() { return Identifier.fromNamespaceAndPath(VeganMod.MOD_ID, "/kiln1"); }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext)
-    {
-        slotFillContext.bindSlot(0, in1);
-        slotFillContext.bindSlot(1, out1);
-        slotFillContext.bindSlot(2, out2);
-        slotFillContext.bindOptionalSlot(3, out3, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
+    public boolean supportsItemTransfer() { return false; }
 
-        slotFillContext.addAdditionalStackModifier(1, (stack, tooltip) -> {
+    @Override
+    public void addSlots(SlotPlacementDefinition slotPlacementDefinition)
+    {
+        slotPlacementDefinition.addItemSlot(in1,   9, 12);
+        slotPlacementDefinition.addItemSlot(out1, 50, 12);
+        slotPlacementDefinition.addItemSlot(out2, 75, 12);
+        slotPlacementDefinition.addItemSlot(out3,100, 12);
+        slotPlacementDefinition.getAdditionalTooltips().put(1, (stack, tooltip) -> {
             Arrays.stream(Language.getInstance().getOrDefault("message.vegan_mod.logs_in_kiln")
                             .split("\n"))
                     .forEach(text -> tooltip.add(Component.literal(text).withStyle(Style.EMPTY.withColor(0xffbbbbcc))));
         });
     }
+
+//    @Override
+//    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext)
+//    {
+//        slotFillContext.bindSlot(0, in1);
+//        slotFillContext.bindSlot(1, out1);
+//        slotFillContext.bindSlot(2, out2);
+//        slotFillContext.bindOptionalSlot(3, out3, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
+//
+//        slotFillContext.addAdditionalStackModifier(1, (stack, tooltip) -> {
+//            Arrays.stream(Language.getInstance().getOrDefault("message.vegan_mod.logs_in_kiln")
+//                            .split("\n"))
+//                    .forEach(text -> tooltip.add(Component.literal(text).withStyle(Style.EMPTY.withColor(0xffbbbbcc))));
+//        });
+//    }
 
     @Override
     public List<SlotContent> getIngredients()
@@ -103,22 +122,22 @@ public class RrvRecipeCharcoal implements ReliableClientRecipe
             return Identifier.fromNamespaceAndPath(VeganMod.MOD_ID, "textures/gui/rrv_2.png");
         }
 
-        @Override
-        public int getSlotCount()
-        {
-            return 4;
-        }
-
-        @Override
-        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition)
-        {
-            //Tell RRV where your slots are located by calling slotDefinition.addItemSlot();
-            //NOTE: Slot position is relative to your gui texture
-            slotDefinition.addItemSlot(0,   9, 12);
-            slotDefinition.addItemSlot(1,  50, 12);
-            slotDefinition.addItemSlot(2,  75, 12);
-            slotDefinition.addItemSlot(3, 100, 12);
-        }
+//        @Override
+//        public int getSlotCount()
+//        {
+//            return 4;
+//        }
+//
+//        @Override
+//        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition)
+//        {
+//            //Tell RRV where your slots are located by calling slotDefinition.addItemSlot();
+//            //NOTE: Slot position is relative to your gui texture
+//            slotDefinition.addItemSlot(0,   9, 12);
+//            slotDefinition.addItemSlot(1,  50, 12);
+//            slotDefinition.addItemSlot(2,  75, 12);
+//            slotDefinition.addItemSlot(3, 100, 12);
+//        }
 
         @Override
         public Identifier getId()

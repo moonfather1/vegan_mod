@@ -46,9 +46,9 @@ public abstract class CatGoalMixin2 extends Animal
                 if (! cat.level().isClientSide())
                 {
                     if (cat.getRandom().nextInt(3) > 0)
-                    { cat.makeSound( ((CatSoundAccessor) cat).invokeGetSoundSet().eatSound().value()  ); }
+                    { cat.makeSound( ((CatSoundAccessor) cat).invokeGetSoundSet().eatSound().get()  ); }
                     else
-                    { cat.makeSound( ((CatSoundAccessor) cat).invokeGetSoundSet().purreowSound().value()  ); }
+                    { cat.makeSound( ((CatSoundAccessor) cat).invokeGetSoundSet().purreowSound().get()  ); }
                     if (this.random.nextInt(7) == 0) { player.setItemInHand(hand, Items.BUCKET.getDefaultInstance());}
                 }
                 cir.setReturnValue(this.level().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME);
@@ -62,9 +62,9 @@ public abstract class CatGoalMixin2 extends Animal
                         cat.setOrderedToSit(true);
                         cat.level().broadcastEntityEvent(this, (byte)7);
                         if (cat.getRandom().nextInt(3) > 0)
-                        { cat.makeSound( ((CatSoundAccessor) cat).invokeGetSoundSet().eatSound().value()  ); }
+                        { cat.makeSound( ((CatSoundAccessor) cat).invokeGetSoundSet().eatSound().get()  ); }
                         else
-                        { cat.makeSound( ((CatSoundAccessor) cat).invokeGetSoundSet().purreowSound().value()  ); }
+                        { cat.makeSound( ((CatSoundAccessor) cat).invokeGetSoundSet().purreowSound().get()  ); }
                         if (this.random.nextInt(4) >= 0) { player.setItemInHand(hand, Items.BUCKET.getDefaultInstance());}
                     } else {
                         cat.level().broadcastEntityEvent(this, (byte)6);

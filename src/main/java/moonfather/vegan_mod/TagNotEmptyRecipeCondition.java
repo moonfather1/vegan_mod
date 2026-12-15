@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
 import org.jetbrains.annotations.Nullable;
@@ -20,17 +21,18 @@ public record TagNotEmptyRecipeCondition(String tag_id) implements ResourceCondi
     {
         return type;
     }
-    public static void setType(ResourceConditionType<?> registeredType)
-    {
-        type = registeredType;
-    }
-    private static ResourceConditionType<?> type = null;
 
     @Override
-    public boolean test(@Nullable RegistryOps.RegistryInfoLookup registryInfoLookup)
+    public boolean test(HolderGetter.Provider provider)
     {
         if (this.tag_id == null) return false;
         int count = TagConditionSupport.INSTANCE.getCount(Identifier.parse(this.tag_id));
         return count > 0;
     }
+
+    public static void setType(ResourceConditionType<?> registeredType)
+    {
+        type = registeredType;
+    }
+    private static ResourceConditionType<?> type = null;
 }

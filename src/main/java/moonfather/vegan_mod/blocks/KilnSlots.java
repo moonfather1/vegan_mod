@@ -16,9 +16,9 @@ public class KilnSlots
     {
         protected final KilnMenu host;
 
-        public BaseSlot(Container container, int index, int x, int y, KilnMenu host)
+        public BaseSlot(Container container, int index, int x, int y, KilnMenu host, Section section)
         {
-            super(container, index, x, y);
+            super(container, index, x, y, section);
             this.host = host;
         }
 
@@ -32,7 +32,7 @@ public class KilnSlots
 
     public static class WoodSlot extends BaseSlot
     {
-        public WoodSlot(Container container, int index, int x, int y, KilnMenu host) { super(container, index, x, y, host); }
+        public WoodSlot(Container container, int index, int x, int y, KilnMenu host) { super(container, index, x, y, host, Section.INPUT); }
 
         @Override
         public boolean mayPlace(ItemStack stack)
@@ -51,7 +51,7 @@ public class KilnSlots
 
     public static class FuelSlot extends BaseSlot
     {
-        public FuelSlot(Container container, int index, int x, int y, KilnMenu host) { super(container, index, x, y, host); }
+        public FuelSlot(Container container, int index, int x, int y, KilnMenu host) { super(container, index, x, y, host, Section.FUEL); }
 
         @Override
         public boolean mayPlace(ItemStack stack)
@@ -63,7 +63,7 @@ public class KilnSlots
 
     public static class ByproductSlot extends BaseSlot
     {
-        public ByproductSlot(Container container, int index, int x, int y, KilnMenu host) { super(container, index, x, y, host); }
+        public ByproductSlot(Container container, int index, int x, int y, KilnMenu host) { super(container, index, x, y, host, Section.CONTAINER); }
 
         @Override
         public boolean mayPlace(ItemStack stack)

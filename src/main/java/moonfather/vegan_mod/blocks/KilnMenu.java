@@ -3,6 +3,7 @@ package moonfather.vegan_mod.blocks;
 import moonfather.vegan_mod.VeganMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -14,6 +15,9 @@ import net.minecraft.world.level.Level;
 
 public class KilnMenu extends AbstractContainerMenu
 {
+    public static final Identifier REGISTRY_ID =  Identifier.fromNamespaceAndPath(VeganMod.MOD_ID, "kiln_menu");
+
+    
     public KilnMenu(int containerId, Inventory inventory)
     {
         this(VeganMod.Blocks.KILN_MENU_TYPE, containerId, inventory, null, ContainerLevelAccess.NULL, null);
@@ -38,14 +42,14 @@ public class KilnMenu extends AbstractContainerMenu
         //---player hotbar slots---
         for (int hor = 0; hor < 9; ++hor)
         {
-            this.addSlot(new Slot(inventory, hor, 8 + hor * 18, 142));
+            this.addSlot(new Slot(inventory, hor, 8 + hor * 18, 142, Slot.Section.HOTBAR));
         }
         //---player inventory slots---
         for (int ver = 0; ver < 3; ++ver)
         {
             for (int hor = 0; hor < 9; ++hor)
             {
-                this.addSlot(new Slot(inventory, hor + ver * 9 + 9, 8 + hor * 18, 84 + ver * 18));
+                this.addSlot(new Slot(inventory, hor + ver * 9 + 9, 8 + hor * 18, 84 + ver * 18, Slot.Section.INVENTORY));
             }
         }
         //---data-slots---

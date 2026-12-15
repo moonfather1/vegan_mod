@@ -19,10 +19,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -36,7 +36,7 @@ public class DryingRackBlock extends Block implements EntityBlock
 {
     public DryingRackBlock(String id)
     {
-        super(BlockBehaviour.Properties.of().ignitedByLava().mapColor(MapColor.COLOR_BROWN).pushReaction(PushReaction.POPPED).randomTicks().sound(SoundType.BAMBOO_WOOD_HANGING_SIGN).strength(0.8f, 0.5f)
+        super(BlockBehaviour.Properties.of().ignitedByLava().mapColor(MapColor.COLOR_BROWN).pushReaction(PushReaction.POPPED).randomTicks().sound(BlockSoundSets.BAMBOO_WOOD_HANGING_SIGN).strength(0.8f, 0.5f)
                 .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(VeganMod.MOD_ID, id)))
         );
     }
@@ -113,7 +113,7 @@ public class DryingRackBlock extends Block implements EntityBlock
             toStore.setCount(1);
             BE.depositItem(toStore);
             itemInMainHand.shrink(1);
-            player.playSound(SoundEvents.WOOD_PLACE, 0.5f, 0.7f);
+            player.playSound(SoundEvents.SHELF_PLACE_ITEM, 0.5f, 0.7f);
         }
         else if (existing.isEmpty() && itemInMainHand.isEmpty() && itemInOffHand.isEmpty())
         {
@@ -131,7 +131,7 @@ public class DryingRackBlock extends Block implements EntityBlock
             toStore.setCount(1);
             BE.depositItem(toStore);
             itemInOffHand.shrink(1);
-            player.playSound(SoundEvents.WOOD_PLACE, 0.5f, 0.7f);
+            player.playSound(SoundEvents.SHELF_PLACE_ITEM, 0.5f, 0.7f);
         }
         else if (! existing.isEmpty() && itemInMainHand.isEmpty())
         {

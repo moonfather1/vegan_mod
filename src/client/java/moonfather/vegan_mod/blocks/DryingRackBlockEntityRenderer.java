@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
@@ -31,6 +32,17 @@ public class DryingRackBlockEntityRenderer implements BlockEntityRenderer<Drying
         this.itemModelResolver = context.itemModelResolver();
     }
     private final ItemModelResolver itemModelResolver;
+
+    public static class Constructor implements BlockEntityRendererProvider<DryingRackBlockEntity, DryingRackBlockEntityRenderer.SimpleRenderState>
+    {
+        @Override
+        public BlockEntityRenderer<DryingRackBlockEntity, SimpleRenderState> create(Context context)
+        {
+            return new DryingRackBlockEntityRenderer(context);
+        }
+    }
+
+    //--------------------------------------------//
 
     @Override
     public SimpleRenderState createRenderState()

@@ -1,6 +1,5 @@
 package moonfather.vegan_mod.changes;
 
-import moonfather.vegan_mod.items.CharcoalReplacementRecipe;
 import moonfather.vegan_mod.mixin.RecipeHolderAccessor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;

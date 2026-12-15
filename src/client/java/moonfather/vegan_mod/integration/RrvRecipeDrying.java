@@ -2,6 +2,7 @@ package moonfather.vegan_mod.integration;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipe;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import moonfather.vegan_mod.VeganMod;
@@ -33,14 +34,24 @@ public class RrvRecipeDrying implements ReliableClientRecipe
     public Identifier getId() { return this.id; }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext)
+    public void addSlots(SlotPlacementDefinition slotPlacementDefinition)
     {
-        slotFillContext.bindSlot(0, this.baseItem);
-        slotFillContext.bindSlot(1, this.resultItem);
-        slotFillContext.addAdditionalStackModifier(1, (stack, tooltip) -> {
+        slotPlacementDefinition.addItemSlot(this.baseItem,9, 12);
+        slotPlacementDefinition.addItemSlot(this.resultItem,50, 12);
+        slotPlacementDefinition.getAdditionalTooltips().put(1, (stack, tooltip) -> {
             tooltip.add(Component.translatable("emi.category.vegan_mod.time", this.time));
         });
     }
+
+//    @Override
+//    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext)
+//    {
+//        slotFillContext.bindSlot(0, this.baseItem);
+//        slotFillContext.bindSlot(1, this.resultItem);
+//        slotFillContext.addAdditionalStackModifier(1, (stack, tooltip) -> {
+//            tooltip.add(Component.translatable("emi.category.vegan_mod.time", this.time));
+//        });
+//    }
 
     @Override
     public List<SlotContent> getIngredients()
@@ -85,20 +96,20 @@ public class RrvRecipeDrying implements ReliableClientRecipe
             return Identifier.fromNamespaceAndPath(VeganMod.MOD_ID, "textures/gui/rrv_1.png");
         }
 
-        @Override
-        public int getSlotCount()
-        {
-            return 2;
-        }
-
-        @Override
-        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition)
-        {
-            //Tell RRV where your slots are located by calling slotDefinition.addItemSlot();
-            //NOTE: Slot position is relative to your gui texture
-            slotDefinition.addItemSlot(0,  9, 12);
-            slotDefinition.addItemSlot(1, 50, 12);
-        }
+//        @Override
+//        public int getSlotCount()
+//        {
+//            return 2;
+//        }
+//
+//        @Override
+//        public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition)
+//        {
+//            //Tell RRV where your slots are located by calling slotDefinition.addItemSlot();
+//            //NOTE: Slot position is relative to your gui texture
+//            slotDefinition.addItemSlot(0,  9, 12);
+//            slotDefinition.addItemSlot(1, 50, 12);
+//        }
 
         @Override
         public Identifier getId()
